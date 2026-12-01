@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{%  block title %}Create Image{% endblock %}
+{% block content %}
+  <h1>bookmark an Image</h1>
+  <img src="{{request.GET.url}}" class="image-preview">
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Create</button>
+  </form>
+{% endblock %}

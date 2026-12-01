@@ -1,5 +1,5 @@
 from django.db import models
-from django.db import settings
+from django.conf import settings
 from django.utils.text import slugify
 
 # Create your models here.
@@ -23,10 +23,10 @@ class Image(models.Model):
   )
   
   class Meta:
-    indexex = [
+    indexes = [
       models.Index(fields=['-created']),
     ]
-    ordring = ['-created']
+    ordering = ['-created']
   def __str__(self):
     return self.title
   def save(self, *args, **kwargs):
